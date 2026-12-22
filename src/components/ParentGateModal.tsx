@@ -232,7 +232,7 @@ export const ParentGateModal: React.FC<ParentGateModalProps> = ({
                   const nextVal = !audio.voiceEnabled;
                   onUpdateAudio({ ...audio, voiceEnabled: nextVal });
                   if (nextVal) {
-                    setTimeout(() => audioManager.speakTr('Türkçe sesli rehber açık!'), 120);
+                    setTimeout(() => audioManager.playVoice('voice-on'), 120);
                   }
                 }}
               >

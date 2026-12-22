@@ -256,10 +256,10 @@ class DinoBlockScene extends Phaser.Scene {
 
     if (count % 5 === 0) {
       audioManager.playSfx('celebrate');
-      audioManager.speakTr(`Harika kule Kuzey! ${count} blok dizdin! Yaşasın!`);
+      audioManager.playVoice('praise-tower');
       this.time.delayedCall(380, () => this.onGoalReached(count));
     } else if (count % 2 === 1) {
-      audioManager.speakTr(`${dino.nameTr} bloğu!`);
+      audioManager.playVoice(`dino-${dino.id}-hi`);
     }
 
     this.refillTray();
@@ -335,7 +335,7 @@ export const BlockStackGame: React.FC<BlockStackGameProps> = ({
         title={`Dinozor Blokları (${stackedCount})`}
         stars={stars}
         onHome={onHome}
-        voicePrompt="Aşağıdaki dinozor bloklarına dokun veya yukarı sürükle, kocaman kule yapalım!"
+        voicePrompt="menu-blocks"
       />
 
       <div className="game-stage-wrapper">

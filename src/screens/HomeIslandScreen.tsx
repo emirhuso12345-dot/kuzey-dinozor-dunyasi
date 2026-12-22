@@ -28,7 +28,7 @@ const MENU_CARDS: MenuCard[] = [
     subTr: `${CARTOON_VIDEOS.length} kısa + YouTube uzun videolar!`,
     image: CARTOON_VIDEOS[1].thumbnail,
     gradient: 'linear-gradient(135deg, #fb7185 0%, #f43f5e 100%)',
-    voiceTr: 'Dinozor çizgi filmleri! Kısa ve uzun YouTube çizgi filmlerini seçip izleyebilirsin!',
+    voiceTr: 'menu-cartoons',
     featured: true,
     icon: <Film size={22} />,
   },
@@ -38,7 +38,7 @@ const MENU_CARDS: MenuCard[] = [
     subTr: 'Parçaları birleştir',
     image: SCENES.puzzlePreview.src,
     gradient: 'linear-gradient(145deg, #38bdf8 0%, #0284c7 100%)',
-    voiceTr: 'Dinozor yapbozu! Parçaları yerine sürükle!',
+    voiceTr: 'menu-puzzle',
     icon: <Puzzle size={20} />,
   },
   {
@@ -47,7 +47,7 @@ const MENU_CARDS: MenuCard[] = [
     subTr: 'Kule yap ve diz',
     image: SCENES.blocksScene.src,
     gradient: 'linear-gradient(145deg, #fbbf24 0%, #ea580c 100%)',
-    voiceTr: 'Dinozor blokları! Büyük bloklarla kule yapalım!',
+    voiceTr: 'menu-blocks',
     icon: <Boxes size={20} />,
   },
   {
@@ -56,7 +56,7 @@ const MENU_CARDS: MenuCard[] = [
     subTr: 'Yumurta ve yıldız topla',
     image: SCENES.jumpMeadow.src,
     gradient: 'linear-gradient(145deg, #4ade80 0%, #16a34a 100%)',
-    voiceTr: 'Zıplama macerası! Ekrana dokun, Bebek T-Reks zıplasın!',
+    voiceTr: 'menu-jump',
     icon: <Sparkles size={20} />,
   },
   {
@@ -65,7 +65,7 @@ const MENU_CARDS: MenuCard[] = [
     subTr: 'Kemikleri birleştir',
     image: SCENES.fossilDig.src,
     gradient: 'linear-gradient(145deg, #fb923c 0%, #b45309 100%)',
-    voiceTr: 'Fosil macerası! Dinozor kemiklerini yerine koy!',
+    voiceTr: 'menu-fossil',
     icon: <Bone size={20} />,
   },
   {
@@ -74,7 +74,7 @@ const MENU_CARDS: MenuCard[] = [
     subTr: 'Aynı dinozoru bul',
     image: SCENES.matchingPreview.src,
     gradient: 'linear-gradient(145deg, #c084fc 0%, #7c3aed 100%)',
-    voiceTr: 'Dinozor eşleştirme! Aynı dinozor kartlarını bulalım!',
+    voiceTr: 'menu-matching',
     icon: <Grid2X2 size={20} />,
   },
   {
@@ -83,7 +83,7 @@ const MENU_CARDS: MenuCard[] = [
     subTr: `${DINOSAURS.length} dinozor • 10 sn simülasyon`,
     image: SCENES.friendsGroup.src,
     gradient: 'linear-gradient(145deg, #2dd4bf 0%, #0d9488 100%)',
-    voiceTr: 'Dinozorları tanıyalım! Her dinozorun 10 saniyelik canlı tanıtımını izleyebilirsin!',
+    voiceTr: 'menu-discovery',
     icon: <BookOpen size={20} />,
   },
 ];
@@ -120,9 +120,7 @@ export const HomeIslandScreen: React.FC<HomeIslandScreenProps> = ({
             onClick={() => {
               audioManager.unlockAndStartMusic();
               audioManager.playSfx('pop');
-              audioManager.speakTr(
-                'Merhaba Kuzey! Dinozor Dünyasına hoş geldin! Bugün hangi oyunu oynamak istersin?'
-              );
+              audioManager.playVoice('welcome');
             }}
           >
             <Volume2 size={26} strokeWidth={2.6} />
@@ -148,8 +146,8 @@ export const HomeIslandScreen: React.FC<HomeIslandScreenProps> = ({
           className="hero-banner"
           onClick={() => {
             audioManager.unlockAndStartMusic();
-            audioManager.playSfx('roar');
-            audioManager.speakTr('Merhaba Kuzey! Haydi dinozor arkadaşlarla oynayalım!');
+            audioManager.playSfx('pop');
+            audioManager.playVoice('hero-play');
           }}
         >
           <img
@@ -178,7 +176,7 @@ export const HomeIslandScreen: React.FC<HomeIslandScreenProps> = ({
               onClick={() => {
                 audioManager.unlockAndStartMusic();
                 audioManager.playSfx('pop');
-                audioManager.speakTr(`Merhaba! Ben ${dino.nameTr}!`);
+                audioManager.playVoice(`dino-${dino.id}-hi`);
               }}
             >
               <img src={dino.image} alt={dino.nameTr} />
@@ -197,7 +195,7 @@ export const HomeIslandScreen: React.FC<HomeIslandScreenProps> = ({
               onClick={() => {
                 audioManager.unlockAndStartMusic();
                 audioManager.playSfx('tap');
-                audioManager.speakTr(card.voiceTr);
+                audioManager.playVoice(card.voiceTr);
                 onNavigate(card.id);
               }}
             >

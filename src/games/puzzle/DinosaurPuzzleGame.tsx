@@ -292,7 +292,7 @@ export const DinosaurPuzzleGame: React.FC<DinosaurPuzzleGameProps> = ({
     const scene = new DinoPuzzleScene(currentPuzzle.src, pieceCount, () => {
       setSolved(true);
       onComplete(currentPuzzle.id);
-      audioManager.speakTr(`Aferin Kuzey! ${currentPuzzle.titleTr} yapbozunu tamamladın!`);
+      audioManager.playVoice('praise-puzzle');
     });
 
     const game = new Phaser.Game({
@@ -325,7 +325,7 @@ export const DinosaurPuzzleGame: React.FC<DinosaurPuzzleGameProps> = ({
         title={`Yapboz: ${currentPuzzle.titleTr}`}
         stars={stars}
         onHome={onHome}
-        voicePrompt="Dinozor parçalarını parmağınla tutup resmin üzerine sürükle Kuzey!"
+        voicePrompt="menu-puzzle"
       />
 
       <div className="game-stage-wrapper" style={{ gap: 8 }}>
@@ -344,7 +344,7 @@ export const DinosaurPuzzleGame: React.FC<DinosaurPuzzleGameProps> = ({
                 aria-label={item.titleTr}
                 onClick={() => {
                   audioManager.playSfx('pop');
-                  audioManager.speakTr(`${item.titleTr} yapbozu!`);
+                  audioManager.playVoice(`dino-${item.dinoId}-hi`);
                   setSolved(false);
                   setPuzzleIdx(idx);
                 }}

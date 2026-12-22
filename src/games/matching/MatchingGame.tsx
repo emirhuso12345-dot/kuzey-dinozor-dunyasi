@@ -70,13 +70,13 @@ export const MatchingGame: React.FC<MatchingGameProps> = ({ stars, onHome, onWin
         setMatchedDinoIds(nextMatched);
         setFlippedUids([]);
         audioManager.playSfx('match');
-        audioManager.speakTr(`Harika! İki ${second.dino.nameTr} buldun!`);
+        audioManager.playVoice(`dino-${second.dino.id}-hi`);
 
         if (nextMatched.length >= pairCount) {
           setTimeout(() => {
             setWon(true);
             audioManager.playSfx('celebrate');
-            audioManager.speakTr('Aferin Kuzey! Bütün dinozorları eşleştirdin!');
+            audioManager.playVoice('match-win');
             onWinRound();
           }, 550);
         }
@@ -107,7 +107,7 @@ export const MatchingGame: React.FC<MatchingGameProps> = ({ stars, onHome, onWin
         title="Dinozor Eşleştirme"
         stars={stars}
         onHome={onHome}
-        voicePrompt="Kartlara dokun ve aynı sevimli dinozorları bul Kuzey!"
+        voicePrompt="menu-matching"
       />
 
       <div

@@ -175,13 +175,7 @@ export const CartoonsScreen: React.FC<CartoonsScreenProps> = ({
           audioManager.setVideoPlaying(false);
           onHome();
         }}
-        voicePrompt={
-          selectedVideo
-            ? selectedVideo.titleTr
-            : selectedYouTube
-              ? selectedYouTube.titleTr
-              : 'İzlemek istediğin dinozor çizgi filmine dokun Kuzey! İstersen YouTube uzun videolarını da seçebilirsin!'
-        }
+        voicePrompt="menu-cartoons"
       />
 
       {/* Giant Tablet-Friendly Tab Bar: Offline Flow Cartoons vs Long YouTube Kids Cartoons */}

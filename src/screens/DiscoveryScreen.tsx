@@ -46,7 +46,7 @@ export const DiscoveryScreen: React.FC<DiscoveryScreenProps> = ({
         title="Dinozorları Tanıyalım"
         stars={stars}
         onHome={onHome}
-        voicePrompt={`Bu ${selected.nameTr}! Tanımak istediğin dinozora dokun ve 10 saniyelik canlı tanıtımını izle!`}
+        voicePrompt={`dino-${selected.id}-intro`}
       />
 
       <div className="section-scroll">
@@ -130,7 +130,7 @@ export const DiscoveryScreen: React.FC<DiscoveryScreenProps> = ({
                 setViewMode('sim');
                 setAutoPlaySim(true);
                 audioManager.playSfx('pop');
-                audioManager.speakTr(selected.voiceIntroTr);
+                audioManager.playVoice(`dino-${selected.id}-intro`);
               }}
             >
               <Sparkles size={19} />
@@ -143,7 +143,7 @@ export const DiscoveryScreen: React.FC<DiscoveryScreenProps> = ({
               style={{ minHeight: 48, padding: '8px 16px', fontSize: '0.95rem' }}
               onClick={() => {
                 audioManager.playSfx('roar');
-                audioManager.speakTr(`${selected.nameTr}! ${selected.soundLabelTr}`);
+                audioManager.playVoice(`dino-${selected.id}-hi`);
                 onDiscoverDino(selected.id);
               }}
             >

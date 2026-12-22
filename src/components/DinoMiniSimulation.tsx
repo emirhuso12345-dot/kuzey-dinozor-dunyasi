@@ -75,21 +75,20 @@ export const DinoMiniSimulation: React.FC<DinoMiniSimulationProps> = ({
     };
   }, [playing, onFinished]);
 
-  // Synced 3-act Turkish voice narration & playful SFX across the 10-second mini-show!
+  // Synced 3-act ElevenLabs studio voiceover & playful SFX across the 10-second mini-show!
   useEffect(() => {
     if (!playing) return;
     const sec = elapsedMs / 1000;
-    if (sec >= 0.1 && stageAnnouncedRef.current < 0) {
+    if (sec >= 0.08 && stageAnnouncedRef.current < 0) {
       stageAnnouncedRef.current = 0;
       audioManager.playSfx('pop');
-      audioManager.speakTr(dino.voiceIntroTr);
-    } else if (sec >= 4.2 && stageAnnouncedRef.current < 1) {
+      audioManager.playVoice(`dino-${dino.id}-intro`);
+    } else if (sec >= 5.2 && stageAnnouncedRef.current < 1) {
       stageAnnouncedRef.current = 1;
-      audioManager.playSfx('roar');
-      audioManager.speakTr(dino.funFactTr);
-    } else if (sec >= 7.8 && stageAnnouncedRef.current < 2) {
-      stageAnnouncedRef.current = 2;
       audioManager.playSfx('star');
+    } else if (sec >= 8.2 && stageAnnouncedRef.current < 2) {
+      stageAnnouncedRef.current = 2;
+      audioManager.playSfx('pop');
     }
   }, [elapsedMs, playing, dino]);
 

@@ -561,7 +561,7 @@ class FossilDigScene extends Phaser.Scene {
     this.sandPiles = [];
     this.spawnStars(this.boardX, this.boardY, 12);
     audioManager.playSfx('match');
-    audioManager.speakTr('Harika! Kumlar temizlendi, şimdi kemikleri yerine koy!');
+    audioManager.playVoice('fossil-brushed');
     this.onStageChange('assemble');
 
     // Activate draggable fossil bones with a cheerful pop!
@@ -664,7 +664,7 @@ export const FossilAdventureGame: React.FC<FossilAdventureGameProps> = ({
       () => {
         setSolved(true);
         onFossilComplete(current.id);
-        audioManager.speakTr(`Yaşasın Kuzey! ${current.factTr}`);
+        audioManager.playVoice('fossil-done');
       },
       (nextStage) => setStage(nextStage)
     );
@@ -700,11 +700,7 @@ export const FossilAdventureGame: React.FC<FossilAdventureGameProps> = ({
         title={`Fosil: ${current.nameTr}`}
         stars={stars}
         onHome={onHome}
-        voicePrompt={
-          stage === 'brush'
-            ? 'Parmağınla kumları fırçala ve gizli dinozor fosilini ortaya çıkar Kuzey!'
-            : 'Şimdi kemikleri sürükleyip fosil gölgelerine yerleştir!'
-        }
+        voicePrompt={stage === 'brush' ? 'menu-fossil' : 'fossil-brushed'}
       />
 
       <div className="game-stage-wrapper" style={{ gap: 8 }}>
@@ -720,7 +716,17 @@ export const FossilAdventureGame: React.FC<FossilAdventureGameProps> = ({
                 aria-label={sk.nameTr}
                 onClick={() => {
                   audioManager.playSfx('pop');
-                  audioManager.speakTr(`${sk.nameTr} fosil kazısı!`);
+                  const dinoMap: Record<string, string> = {
+                    'fossil-trex': 'trex',
+                    'fossil-triceratops': 'triceratops',
+                    'fossil-brachio': 'brachiosaurus',
+                    'fossil-stego': 'stegosaurus',
+                    'fossil-ptera': 'pteranodon',
+                    'fossil-ankylo': 'ankylosaurus',
+                    'fossil-styra': 'styracosaurus',
+                    'fossil-diplo': 'diplodocus',
+                  };
+                  audioManager.playVoice(`dino-${dinoMap[sk.id] || 'trex'}-hi`);
                   setSkeletonIdx(idx);
                 }}
                 style={{

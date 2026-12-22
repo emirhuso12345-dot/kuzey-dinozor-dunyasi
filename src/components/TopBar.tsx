@@ -35,7 +35,7 @@ export const TopBar: React.FC<TopBarProps> = ({ title, stars, onHome, voicePromp
             aria-label="Sesli Dinle"
             onClick={() => {
               audioManager.playSfx('pop');
-              audioManager.speakTr(voicePrompt);
+              audioManager.playVoice(voicePrompt);
             }}
           >
             <Volume2 size={28} strokeWidth={2.6} />

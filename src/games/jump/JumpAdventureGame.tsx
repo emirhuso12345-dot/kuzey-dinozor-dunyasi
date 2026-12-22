@@ -323,9 +323,7 @@ class DinoJumpScene extends Phaser.Scene {
           this.onScoreUpdate(this.eggsCollected, this.starsCollected);
           if (total > 0 && total % 10 === 0) {
             audioManager.playSfx('celebrate');
-            audioManager.speakTr(
-              `Harikasın Kuzey! ${this.runner.nameTr} ile ${total} yumurta ve yıldız topladın!`
-            );
+            audioManager.playVoice('praise-jump');
             this.onMilestone(total);
           }
           continue;
@@ -524,7 +522,7 @@ export const JumpAdventureGame: React.FC<JumpAdventureGameProps> = ({
         title="Zıplama Macerası"
         stars={stars}
         onHome={onHome}
-        voicePrompt={`Ekrana veya Zıpla düğmesine dokun, ${runner.nameTr} koşup engellerden atlasın!`}
+        voicePrompt="menu-jump"
       />
 
       <div className="game-stage-wrapper">
@@ -540,7 +538,8 @@ export const JumpAdventureGame: React.FC<JumpAdventureGameProps> = ({
                 aria-label={`${r.nameTr} seç`}
                 onClick={() => {
                   audioManager.playSfx('pop');
-                  audioManager.speakTr(`${r.nameTr} koşmaya hazır!`);
+                  const clip = r.id === 'trex' ? 'dino-trex-hi' : r.id === 'raptor' ? 'dino-velociraptor-hi' : 'dino-styracosaurus-hi';
+                  audioManager.playVoice(clip);
                   setRunnerIdx(idx);
                 }}
                 style={{
